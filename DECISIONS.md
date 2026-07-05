@@ -1,0 +1,5 @@
+- I chose thunks over RTK Query because the exercise needs explicit control over pagination, cache hydration, and live websocket events while staying simple for a small app.
+- The normalizer converts messy values into a discriminated, stable domain model; unknown types and statuses collapse to explicit fallback values rather than crashing or silently dropping data.
+- The task feed merges websocket events into the existing entity store so the UI updates live without forcing a full refresh, and unknown task ids are materialized as placeholders until the full task payload arrives.
+- Streamed markdown is rendered with React Markdown and sanitized via rehype-sanitize so raw HTML and script-like payloads are stripped before they reach the DOM.
+- The app caches the latest task list in IndexedDB and shows it immediately, then revalidates from the mock server so the UI remains honest about staleness.
